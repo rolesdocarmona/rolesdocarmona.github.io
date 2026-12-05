@@ -95,3 +95,5 @@ fetch(`https://docs.google.com/spreadsheets/d/${SHEET}/gviz/tq?tqx=out:csv`,{cac
 if(rows.length){setData(rows);$("upd").textContent="Lista atualizada direto da planilha do Carmona"}})
 .catch(()=>{});
 }
+
+;document.body.appendChild(Object.assign(document.createElement("script"),{src:"mural.js?v=1"}));
