@@ -1,17 +1,23 @@
 {
-let D=window.DADOS.map(([r,c,n,h,d])=>({r,c,n,h,d,v:"",t:""}));
+let D=window.DADOS.map(([r,c,n,h,d])=>({r,c,n,h,d,v:"",t:"",fv:"",en:"",ep:"",at:"",lk:""}));
 const SITE="https://rolesdocarmona.github.io/";
 const STATES=[["RR",2,0],["AP",3,0],["AM",1,1],["PA",2,1],["MA",3,1],["CE",4,1],["RN",5,1],["AC",0,2],["RO",1,2],["TO",2,2],["PI",3,2],["PE",4,2],["PB",5,2],["MT",1,3],["GO",2,3],["BA",3,3],["SE",4,3],["AL",5,3],["MS",1,4],["DF",2,4],["MG",3,4],["ES",4,4],["PR",1,5],["SP",2,5],["RJ",3,5],["SC",1,6],["RS",1,7]];
 const UFNAME={AC:"Acre",AL:"Alagoas",AP:"Amapá",AM:"Amazonas",BA:"Bahia",CE:"Ceará",DF:"Distrito Federal",ES:"Espírito Santo",GO:"Goiás",MA:"Maranhão",MT:"Mato Grosso",MS:"Mato Grosso do Sul",MG:"Minas Gerais",PA:"Pará",PB:"Paraíba",PR:"Paraná",PE:"Pernambuco",PI:"Piauí",RJ:"Rio de Janeiro",RN:"Rio Grande do Norte",RS:"Rio Grande do Sul",RO:"Rondônia",RR:"Roraima",SC:"Santa Catarina",SP:"São Paulo",SE:"Sergipe",TO:"Tocantins"};
 const ALIAS={BH:"MG",POA:"RS",CWB:"PR",BSB:"DF",SSA:"BA"};
 const VIBES=[["Carnaval",/carnaval|\bbloco/],["Samba",/samba|pagode/],["Alternativo",/alternativ|independente|fora do circuito|underground/],["Festa & noite",/festa|\bnoite|balada|noturn|\bshows?\b|\bbaile/],["Praia & ilha",/\bilha\b|praia|\bpipa\b|itacare|boipeba|floripa/],["Rolê barato",/acessive|bolso|desconto|gratuit|barato|de graca/],["Gastronomia",/gastronom|sabores|\bbares\b|comida|boteco/],["Agenda cultural",/agenda|cultur|teatro|cinema|musica|\barte\b/]];
+const MES={jan:0,fev:1,mar:2,abr:3,mai:4,jun:5,jul:6,ago:7,set:8,out:9,nov:10,dez:11};
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 const norm=s=>String(s).normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
 const cityName=c=>c.replace(/\s*\(.*\)\s*$/,"");
 const slug=s=>norm(cityName(s)).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const ufOf=c=>{const m=c.match(/\(([A-Za-z]{2,3})\)\s*$/);if(!m)return"";const u=m[1].toUpperCase();return ALIAS[u]||u};
 const initials=n=>{const w=n.replace(/[^\p{L}\p{N} ]/gu,"").trim().split(/\s+/).filter(x=>!/^(do|da|de|dos|das|e|em|o|a|que|por)$/i.test(x));return((w[0]||"?")[0]+((w[1]||"")[0]||"")).toUpperCase()};
-const vibesOf=x=>{const own=x.v?x.v.split(/[,;]/).map(s=>s.trim()).filter(Boolean):[];const txt=norm(x.n+" "+x.c+" "+x.d);const auto=VIBES.filter(([,re])=>re.test(txt)).map(([n])=>n);return[...new Set([...own,...auto])]};
+const dateOf=s=>{const t=norm(s).trim();let m=t.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})$/);if(m)return new Date(+(m[3].length==2?"20"+m[3]:m[3]),+m[2]-1,+m[1]);m=t.match(/^([a-z]{3})[a-z]*\.?\s*[\/ -]\s*(\d{2,4})$/);if(m&&m[1]in MES)return new Date(+(m[2].length==2?"20"+m[2]:m[2]),MES[m[1]],1);m=t.match(/^(\d{1,2})\/(\d{4})$/);if(m)return new Date(+m[2],+m[1]-1,1);return null};
+const isNew=s=>{const d=dateOf(s);return!!d&&(Date.now()-d.getTime())<45*864e5&&d.getTime()<=Date.now()};
+const yes=s=>/^(s|sim|x|yes|y|1|true|verdadeiro)$/i.test(String(s).trim());
+const no=s=>/^(n|nao|não|no|0|false|falso)$/i.test(String(s).trim());
+const epTag=s=>{const t=String(s).trim();if(!t||/^o ano todo$|^ano todo$/i.test(norm(t)))return"";return t[0].toUpperCase()+t.slice(1)};
+const vibesOf=x=>{const own=x.v?x.v.split(/[,;]/).map(s=>s.trim()).filter(Boolean):[];const txt=norm(x.n+" "+x.c+" "+x.d);const auto=VIBES.filter(([,re])=>re.test(txt)).map(([n])=>n);const ep=epTag(x.ep||"");return[...new Set([...own,...auto,...(ep?[ep]:[])])]};
 let regs=[],reg="Todas",q="",city="",uf="",vibe="";
 const $=id=>document.getElementById(id);
 const mapEl=$("map"),regEl=$("regions"),citEl=$("cities"),vibEl=$("vibes"),list=$("list");
@@ -29,6 +35,7 @@ const showC=reg!=="Todas"||uf||city;
 const cs=showC?[...new Set(D.filter(x=>(reg==="Todas"||x.r===reg)&&(!uf||x.u===uf)).map(x=>x.c))]:[];
 citEl.innerHTML=cs.length>1||city?[["","Todas as cidades"],...cs.map(c=>[c,cityName(c)])].map(([v,l])=>`<button type="button" data-c="${esc(v)}" aria-pressed="${v===city}">${esc(l)}</button>`).join(""):"";
 };
+const BADGE="display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;font-size:11px;font-weight:700;vertical-align:middle;";
 const draw=()=>{
 drawMap();drawChips();
 const rows=filtered();
@@ -42,7 +49,9 @@ for(const x of rows){
 if(x.r!==lr){out+=`<h2 class="reg"><span class="hl">${esc(x.r)}</span></h2>`;lr=x.r;lc=""}
 if(x.c!==lc){const n=rows.filter(y=>y.c===x.c).length,link=SITE+"#"+slug(x.c);
 out+=`<div class="cityh"><h3>${esc(x.c)} <span>· ${n} ${n===1?"perfil":"perfis"}</span></h3><div class="share"><a href="https://wa.me/?text=${encodeURIComponent("Rolês em "+cityName(x.c)+" — guia do Rolês do Carmona: "+link)}" target="_blank" rel="noopener">WhatsApp</a><button type="button" data-copy="${esc(link)}">Copiar link</button></div></div>`;lc=x.c}
-out+=`<a class="tk${x.r==="Em casa"?" home":""}" href="https://instagram.com/${encodeURIComponent(x.h)}" target="_blank" rel="noopener"><span class="av" aria-hidden="true">${esc(initials(x.n))}</span><div><h4>${esc(x.n)}</h4><span class="h">@${esc(x.h)}</span>${x.d?`<p>${esc(x.d)}</p>`:""}${x.vs.length?`<div class="tags">${x.vs.map(v=>`<span>${esc(v)}</span>`).join("")}</div>`:""}${x.t?`<div class="tip"><b>Dica do Carmona:</b> ${esc(x.t)}</div>`:""}</div><span class="go"><span>Seguir</span></span></a>`;
+const bd=(x.fav?`<span style="${BADGE}background:#ec6b93;color:#fff">★ Favorito do Carmona</span>`:"")+(x.nw?`<span style="${BADGE}background:#d8f738;color:#222">Novo</span>`:"");
+out+=`<a class="tk${x.r==="Em casa"?" home":""}" href="https://instagram.com/${encodeURIComponent(x.h)}" target="_blank" rel="noopener"${x.fav?' style="box-shadow:0 0 0 2px #ec6b93"':""}><span class="av" aria-hidden="true">${esc(initials(x.n))}</span><div><h4>${esc(x.n)}${bd}</h4><span class="h">@${esc(x.h)}</span>${x.d?`<p>${esc(x.d)}</p>`:""}${x.vs.length?`<div class="tags">${x.vs.map(v=>`<span>${esc(v)}</span>`).join("")}</div>`:""}${x.t?`<div class="tip"><b>Dica do Carmona:</b> ${esc(x.t)}</div>`:""}</div><span class="go"><span>Seguir</span></span></a>`;
+if(x.lk){const u=/^https?:\/\//i.test(x.lk)?x.lk:"https://"+x.lk;out+=`<a href="${esc(u)}" target="_blank" rel="noopener" style="display:block;margin:-6px 0 12px 12px;font-size:13px;font-weight:700;color:#d8f738">↗ Mais de ${esc(x.n)} (site, agenda ou grupo)</a>`}
 }
 list.innerHTML=out;
 };
@@ -56,7 +65,10 @@ if(h.startsWith("vibe-")){const v=[...new Set(D.flatMap(x=>x.vs))].find(v=>slug(
 const c=D.find(x=>slug(x.c)===h);if(c){city=c.c;return}
 const r=regs.find(r=>slug(r)===h);if(r)reg=r};
 const setData=rows=>{
-D=rows.map(x=>({...x,u:ufOf(x.c),vs:vibesOf(x)}));regs=[...new Set(D.map(x=>x.r))];
+D=rows.filter(x=>!no(x.at||"")).map((x,i)=>({...x,i,u:ufOf(x.c),vs:vibesOf(x),fav:yes(x.fv||""),nw:isNew(x.en||"")}));
+const first={};D.forEach((x,i)=>{if(!(x.c in first))first[x.c]=i});
+D.sort((a,b)=>first[a.c]-first[b.c]||(b.fav-a.fav)||a.i-b.i);
+regs=[...new Set(D.map(x=>x.r))];
 $("nP").textContent=D.length;$("nC").textContent=new Set(D.map(x=>x.c)).size;$("nU").textContent=new Set(D.map(x=>x.u).filter(Boolean)).size;
 if(!["Todas",...regs].includes(reg))reg="Todas";if(city&&!D.some(x=>x.c===city))city="";
 fromHash();draw();
@@ -79,7 +91,7 @@ const parse=t=>{const out=[];let row=[],f="",qd=false;for(let i=0;i<t.length;i++
 const handle=h=>h.replace(/^@/,"").replace(/^https?:\/\/(www\.)?instagram\.com\//,"").replace(/[\/?].*$/,"");
 fetch(`https://docs.google.com/spreadsheets/d/${SHEET}/gviz/tq?tqx=out:csv`,{cache:"no-store"})
 .then(r=>r.ok?r.text():Promise.reject())
-.then(t=>{const rows=parse(t).slice(1).map(c=>c.map(x=>(x||"").trim())).filter(c=>c[1]&&c[3]).map(([r,c,n,h,d,v,tp])=>({r:r||"Outros",c,n:n||handle(h),h:handle(h),d:d||"",v:v||"",t:tp||""}));
+.then(t=>{const rows=parse(t).slice(1).map(c=>c.map(x=>(x||"").trim())).filter(c=>c[1]&&c[3]).map(([r,c,n,h,d,v,tp,fv,en,ep,at,lk])=>({r:r||"Outros",c,n:n||handle(h),h:handle(h),d:d||"",v:v||"",t:tp||"",fv:fv||"",en:en||"",ep:ep||"",at:at||"",lk:lk||""}));
 if(rows.length){setData(rows);$("upd").textContent="Lista atualizada direto da planilha do Carmona"}})
 .catch(()=>{});
 }
