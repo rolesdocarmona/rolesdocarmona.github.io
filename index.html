@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guia de Rolês Brasil</title>
+<meta name="description" content="Rolês do Carmona indica: os perfis que mostram o que tem de bom pra fazer em cada cidade do Brasil.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Fraunces:opsz,wght,SOFT@9..144,900,100&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#232729;--navy:#3c3b5e;--pink:#ec6b93;--lime:#d4f53c;--ink:#f6f4fb;--mute:#c3c0d6;--dark:#1b1e20}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.hl{display:inline;background:var(--lime);color:var(--dark);padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.pink{background:var(--pink);padding:22px max(5vw,18px) 0;text-align:center}
+.seal{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:132px;height:132px;border-radius:50%;background:var(--navy);box-shadow:0 0 0 4px var(--bg);text-decoration:none}
+.logo{font:900 22px/0.95 Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100;color:var(--lime);-webkit-text-stroke:1.2px var(--dark);paint-order:stroke fill;text-shadow:2px 2px 0 var(--dark);text-transform:uppercase;letter-spacing:.01em}
+.ind{font:600 13px Archivo,sans-serif;color:var(--dark);margin:8px 0 14px}
+.title{background:var(--bg);padding:0 max(5vw,18px) 26px;text-align:center}
+.title h1{margin:0;font:400 clamp(44px,13vw,84px)/1.02 Anton,Impact,sans-serif;text-transform:uppercase;transform:translateY(-.55em);margin-bottom:-.4em}
+.title h1 .hl{line-height:1.12}
+.q{display:inline-block;background:var(--navy);color:var(--lime);font:400 18px Anton,sans-serif;letter-spacing:.02em;padding:4px 12px;text-transform:uppercase}
+.lead{max-width:40ch;margin:16px auto 0;color:var(--mute)}
+.nums{display:flex;justify-content:center;gap:clamp(18px,6vw,44px);margin-top:20px;flex-wrap:wrap}
+.nums b{display:block;font:400 40px/1 Anton,sans-serif;color:var(--lime)}
+.nums span{font-size:14px;color:var(--mute)}
+.bar{position:sticky;top:0;z-index:5;background:var(--dark);padding:12px max(5vw,18px);border-bottom:3px solid var(--lime)}
+.in{max-width:760px;margin:0 auto}
+.bar input{width:100%;font:16px Archivo,sans-serif;padding:12px 14px;border-radius:10px;border:2px solid var(--navy);background:var(--bg);color:var(--ink);min-height:46px}
+.bar input::placeholder{color:#9d9ab3}
+.bar input:focus-visible{outline:none;border-color:var(--lime)}
+.chips{display:flex;gap:8px;overflow-x:auto;margin-top:10px;padding-bottom:2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;font:400 16px Anton,sans-serif;text-transform:uppercase;letter-spacing:.02em;min-height:42px;padding:0 16px;border-radius:999px;border:0;background:var(--navy);color:var(--ink);cursor:pointer}
+.chips button:nth-child(3n+2){background:var(--pink);color:var(--dark)}
+.chips button[aria-pressed=true]{background:var(--lime);color:var(--dark);box-shadow:inset 0 0 0 2px var(--dark)}
+.chips button:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.cities{margin-top:8px}
+.cities button,.cities button:nth-child(3n+2){font:600 14px Archivo,sans-serif;text-transform:none;letter-spacing:0;min-height:38px;padding:0 13px;background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--navy)}
+.cities button[aria-pressed=true]{background:var(--pink);color:var(--dark);box-shadow:none}
+main{max-width:760px;margin:0 auto;padding:8px max(5vw,18px) 48px}
+.reg{margin:34px 0 6px;font:400 30px/1.1 Anton,sans-serif;text-transform:uppercase}
+.city{margin:18px 0 8px;font-weight:800;font-size:15px;color:var(--pink);text-transform:uppercase;letter-spacing:.02em}
+.tk{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;background:var(--navy);border-radius:14px;padding:14px 14px 14px 18px;margin:8px 0;text-decoration:none;border:2px solid transparent}
+.tk.home{background:var(--pink);color:var(--dark)}
+.tk h3{margin:0;font-size:17px;line-height:1.25;font-weight:800}
+.tk .h{display:block;font-size:14px;color:var(--lime);font-weight:600}
+.tk.home .h{color:var(--dark);text-decoration:underline}
+.tk p{margin:4px 0 0;font-size:15px;color:var(--mute)}
+.tk.home p{color:var(--dark)}
+.go{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 14px;border-radius:10px;background:var(--lime);color:var(--dark);font:400 15px Anton,sans-serif;text-transform:uppercase;white-space:nowrap}
+.tk.home .go{background:var(--dark);color:var(--lime)}
+.tk:hover{border-color:var(--lime)}
+.tk:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.empty{text-align:center;color:var(--mute);padding:40px 10px}
+@media(max-width:420px){.go span{display:none}.go::after{content:"↗";font:700 18px Archivo,sans-serif}}
+footer{background:var(--pink);color:var(--dark);padding:30px max(5vw,18px) 40px;text-align:center}
+footer .q{font-size:20px}
+footer p{max-width:44ch;margin:14px auto 0;font-weight:600}
+footer a{font-weight:800}
+footer small{display:block;margin-top:12px;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+<div class="pink">
+<a class="seal" href="https://instagram.com/rolesdocarmona" target="_blank" rel="noopener" aria-label="Rolês do Carmona no Instagram"><span class="logo">Rolês do<br>Carmona</span></a>
+<div class="ind">indica:</div>
+</div>
+<div class="title">
+<h1><span class="hl">Guia de rolês</span><br><span class="hl">pelo Brasil</span></h1>
+<span class="q">Q q pega em cada cidade?</span>
+<p class="lead">Os perfis que mostram o que tem de bom pra fazer em cada canto do país. Segue antes de viajar e não erra mais o rolê.</p>
+<div class="nums"><div><b id="nP">–</b><span>perfis</span></div><div><b id="nC">–</b><span>cidades</span></div><div><b id="nR">–</b><span>regiões</span></div></div>
+</div>
+</header>
+<div class="bar"><div class="in">
+<input id="q" type="search" placeholder="Buscar cidade, perfil ou vibe (ex.: samba)" aria-label="Buscar">
+<div class="chips" id="chips" role="group" aria-label="Regiões"></div>
+<div class="chips cities" id="cities" role="group" aria-label="Cidades"></div>
+</div></div>
+<main id="list" aria-live="polite"></main>
+<footer>
+<span class="q">De rolezeiro para rolezeiro</span>
+<p>Conhece outro perfil bom que não tá aqui? Manda pra <a href="https://instagram.com/rolesdocarmona" target="_blank" rel="noopener">@rolesdocarmona</a>.</p>
+<small id="upd">Levantamento iniciado em set/2026</small>
+</footer>
+<script>
+{
+let D=[
+["Em casa","Belo Horizonte (BH)","Rolês do Carmona","rolesdocarmona","é nós, óbvio 😏 — indica pra quem for te visitar em BH"],
+["Sudeste","Rio de Janeiro (RJ)","Roles Bons","rolesbons","agenda com a minha vibe na Cidade Maravilhosa"],
+["Sudeste","Rio de Janeiro (RJ)","About Carnaval","aboutcarnaval","agenda, descontos e carnaval"],
+["Sudeste","Rio de Janeiro (RJ)","Tá onde?","taaondee","curadoria de rolês independentes fora do circuito"],
+["Sudeste","Rio de Janeiro (RJ)","Fala Paulinha","fala.paulinhaa","dicas de rodas de samba"],
+["Sudeste","Rio de Janeiro (RJ)","Última Astronave","astronave.ultima","agenda de rolês no RJ"],
+["Sudeste","São Paulo (SP)","Viduca","euviduca","indica rolês legais em SP"],
+["Sudeste","São Paulo (SP)","SP Afora","sp.afora","agenda cultural de SP"],
+["Sudeste","São Paulo (SP)","sp24hrs","sp24hrs","curadoria cultural"],
+["Sudeste","São Paulo (SP)","São Paulo Secreto","saopaulo.secreto","dicas de SP"],
+["Sudeste","São Paulo (SP)","Vai Sozinha Mesmo","vaisozinhamesmo","o que fazer em SP"],
+["Sudeste","Campinas (SP)","Baileyarte","baileyarte_","rolês alternativos em Campinas e região"],
+["Sudeste","Vitória (ES)","Bora marcá?","boramarca_","curadoria alternativa de Vitória"],
+["Sul","Curitiba (PR)","Partiu Rolê CWB","partiurolecwb","cobertura raiz da noite curitibana desde 2021"],
+["Sul","Porto Alegre (RS)","Qual rolê POA?","qualrolepoa","bares, natureza, shows e o melhor de POA"],
+["Sul","Florianópolis (SC)","Rolês Floripa","roles_floripa","curadoria de festas e casas noturnas na ilha"],
+["Nordeste","Salvador (BA)","Roda Cultural Salvador","rodaculturaloficial","arte, cultura e gastronomia da cena alternativa de Salvador"],
+["Nordeste","Salvador (BA)","Guia Salvador","guiasalvador","experiências, sabores e lugares soteropolitanos"],
+["Nordeste","Salvador (BA)","Salvador Não Brinca","salvadornaobrinca","planilha de rolês em SSA"],
+["Nordeste","Salvador (BA)","Agenda Alternativa de Salvador","agendaalternativasalvador","eventos da cena alternativa"],
+["Nordeste","Itacaré (BA)","Rolês Itacaré","roles.itacare","dicas em Itacaré"],
+["Nordeste","Boipeba (BA)","Rolê Boipeba","roleboipeba","dicas na ilha de Boipeba"],
+["Nordeste","Recife (PE)","aCena Recifense","acenarecifense","agenda cultural de Recife e região"],
+["Nordeste","Recife (PE)","Agenda Cultural do Recife","agendaculturaldorecife_","cenário cultural de Recife e Olinda"],
+["Nordeste","Recife (PE)","Recife que cabe no bolso","recifequecabenobolso","opções culturais acessíveis"],
+["Nordeste","Fortaleza (CE)","Festas e Shows Ceará","festaseshowsce","guia oficial de eventos do Ceará"],
+["Nordeste","Natal (RN)","O Que Tem Hoje em Natal?","oquetemhojeemnatal","agenda de eventos da grande Natal (e Pipa)"],
+["Nordeste","Pipa (RN)","Hey Hey","vidaheyhey","postam rolês todos os dias nos stories"],
+["Nordeste","Pipa (RN)","Rolês Pipa","roles.pipa","dicas em Pipa"],
+["Nordeste","Maceió (AL)","Maceió 40 Graus","maceio40graus","cobertura de eventos, turismo e baladas maceioenses"],
+["Nordeste","João Pessoa (PB)","Hoje tem em João Pessoa!","hojetemjp","referência absoluta sobre a capital paraibana"],
+["Centro-Oeste","Brasília (DF)","Mapas de Afeto","mapasdeafeto","agenda de rolês em BSB"],
+["Centro-Oeste","Brasília (DF)","Rolês da Rachel","rolesdarachel","agenda de rolês em BSB"],
+["Centro-Oeste","Brasília (DF)","Rolês da Bola","rolesdabola","agenda de rolês em BSB"],
+["Centro-Oeste","Goiânia (GO)","Aproveite a Cidade","aproveiteacidade","guia de entretenimento da capital goiana"],
+["Norte","Manaus (AM)","Onde é Hoje, Manaus?","ondeehojemanaus","ajuda a decidir o rolê do dia em Manaus"],
+["Norte","Belém (PA)","Rolês por Belém","rolesporbelem","curadoria de música, teatro, cinema e mais"]
+].map(([r,c,n,h,d])=>({r,c,n,h,d}));
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+let regs=[],reg="Todas",q="",city="";
+const slug=s=>norm(s.replace(/\s*\(.*\)$/,"")).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+try{reg=localStorage.getItem("roles-reg")||"Todas"}catch(e){}
+const chips=document.getElementById("chips"),list=document.getElementById("list");
+const cities=document.getElementById("cities");
+const drawChips=()=>{chips.innerHTML=["Todas",...regs].map(r=>`<button type="button" data-r="${esc(r)}" aria-pressed="${r===reg}">${esc(r)}</button>`).join("");
+const cs=[...new Set(D.filter(x=>reg==="Todas"||x.r===reg).map(x=>x.c))];
+cities.innerHTML=[["","Todas as cidades"],...cs.map(c=>[c,c.replace(/\s*\(.*\)$/,"")])].map(([v,l])=>`<button type="button" data-c="${esc(v)}" aria-pressed="${v===city}">${esc(l)}</button>`).join("")};
+const fromHash=()=>{const h=decodeURIComponent(location.hash.slice(1));if(!h)return;const c=D.find(x=>slug(x.c)===h);if(c){city=c.c;reg="Todas";return}const r=regs.find(r=>slug(r)===h);if(r){reg=r;city=""}};
+const setHash=v=>{try{history.replaceState(null,"",v?"#"+v:location.pathname+location.search)}catch(e){}};
+const setData=rows=>{
+D=rows;regs=[...new Set(D.map(x=>x.r))];
+document.getElementById("nP").textContent=D.length;
+document.getElementById("nC").textContent=new Set(D.map(x=>x.c)).size;
+document.getElementById("nR").textContent=regs.filter(r=>r!=="Em casa").length;
+if(!["Todas",...regs].includes(reg))reg="Todas";
+if(city&&!D.some(x=>x.c===city))city="";
+fromHash();drawChips();draw();
+};
+const draw=()=>{
+const t=norm(q.trim());
+const rows=D.filter(x=>(reg==="Todas"||x.r===reg)&&(!city||x.c===city)&&(!t||norm(x.r+" "+x.c+" "+x.n+" "+x.h+" "+x.d).includes(t)));
+if(!rows.length){list.innerHTML=`<p class="empty">Nada encontrado pra “${esc(q)}”. Tenta o nome da cidade ou outra região.</p>`;return}
+let out="",lr="",lc="";
+for(const x of rows){
+if(x.r!==lr){out+=`<h2 class="reg"><span class="hl">${esc(x.r)}</span></h2>`;lr=x.r;lc=""}
+if(x.c!==lc){out+=`<div class="city">${esc(x.c)}</div>`;lc=x.c}
+out+=`<a class="tk${x.r==="Em casa"?" home":""}" href="https://instagram.com/${encodeURIComponent(x.h)}" target="_blank" rel="noopener"><div><h3>${esc(x.n)}</h3><span class="h">@${esc(x.h)}</span>${x.d?`<p>${esc(x.d)}</p>`:""}</div><span class="go"><span>Seguir</span></span></a>`;
+}
+list.innerHTML=out;
+};
+chips.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;reg=b.dataset.r;city="";setHash(reg==="Todas"?"":slug(reg));try{localStorage.setItem("roles-reg",reg)}catch(e){}drawChips();draw()});
+cities.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;city=b.dataset.c;setHash(city?slug(city):(reg==="Todas"?"":slug(reg)));drawChips();draw();window.scrollTo({top:document.querySelector(".bar").offsetTop,behavior:"smooth"})});
+window.addEventListener("hashchange",()=>{fromHash();drawChips();draw()});
+document.getElementById("q").addEventListener("input",e=>{q=e.target.value;draw()});
+setData(D);
+const SHEET="1l2T4CY5d5kqvvlEXf2PsFmdVQkbRwiumTgNFxVrm5bo";
+const parse=t=>{const out=[];let row=[],f="",qd=false;for(let i=0;i<t.length;i++){const ch=t[i];if(qd){if(ch=='"'){if(t[i+1]=='"'){f+='"';i++}else qd=false}else f+=ch}else if(ch=='"')qd=true;else if(ch==','){row.push(f);f=""}else if(ch=='\n'||ch=='\r'){if(ch=='\r'&&t[i+1]=='\n')i++;row.push(f);out.push(row);row=[];f=""}else f+=ch}if(f||row.length){row.push(f);out.push(row)}return out};
+const handle=h=>h.replace(/^@/,"").replace(/^https?:\/\/(www\.)?instagram\.com\//,"").replace(/[\/?].*$/,"");
+fetch(`https://docs.google.com/spreadsheets/d/${SHEET}/gviz/tq?tqx=out:csv`,{cache:"no-store"})
+.then(r=>r.ok?r.text():Promise.reject())
+.then(t=>{
+const rows=parse(t).slice(1).map(c=>c.map(x=>(x||"").trim())).filter(c=>c[1]&&c[3]).map(([r,c,n,h,d])=>({r:r||"Outros",c,n:n||handle(h),h:handle(h),d:d||""}));
+if(rows.length){setData(rows);document.getElementById("upd").textContent="Lista atualizada direto da planilha do Carmona"}
+}).catch(()=>{});
+}
+</script>
+</body>
+</html>
