@@ -1,0 +1,23 @@
+{
+const SHEET="1l2T4CY5d5kqvvlEXf2PsFmdVQkbRwiumTgNFxVrm5bo";
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const parse=t=>{const out=[];let row=[],f="",qd=false;for(let i=0;i<t.length;i++){const ch=t[i];if(qd){if(ch=='"'){if(t[i+1]=='"'){f+='"';i++}else qd=false}else f+=ch}else if(ch=='"')qd=true;else if(ch==','){row.push(f);f=""}else if(ch=='\n'||ch=='\r'){if(ch=='\r'&&t[i+1]=='\n')i++;row.push(f);out.push(row);row=[];f=""}else f+=ch}if(f||row.length){row.push(f);out.push(row)}return out};
+const dt=s=>{const m=String(s).trim().match(/^(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?/);if(!m)return null;const y=m[3]?(m[3].length==2?2000+ +m[3]:+m[3]):new Date().getFullYear();return new Date(y,+m[2]-1,+m[1])};
+const DIAS=["dom","seg","ter","qua","qui","sex","sáb"];
+const css=`#cupons{padding:34px max(5vw,18px) 10px;max-width:820px;margin:0 auto}#cupons h2{font:400 28px/1.1 Anton,sans-serif;text-transform:uppercase;margin:0 0 6px}#cupons .sub{margin:0 0 14px;color:#c3c0d6;font-size:15px}#cupons .cp{display:flex;gap:14px;align-items:center;background:#2b2f3a;border-radius:14px;padding:14px 16px;margin:0 0 10px;border-left:5px solid #ec6b93}#cupons .d{flex:none;width:52px;text-align:center;font:400 22px/1 Anton,sans-serif;color:#d4f53c}#cupons .d small{display:block;font:700 11px Archivo,sans-serif;color:#c3c0d6;text-transform:uppercase;margin-top:4px}#cupons .i{flex:1}#cupons h4{margin:0 0 6px;font:400 18px/1.2 Anton,sans-serif;text-transform:uppercase}#cupons .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}#cupons .code{border:2px dashed #d4f53c;border-radius:8px;padding:4px 10px;font:700 14px ui-monospace,Menlo,monospace;color:#d4f53c;background:transparent;cursor:pointer}#cupons .nolink{font-size:13px;color:#c3c0d6}#cupons a.buy{display:inline-block;background:#d4f53c;color:#1b1e20;border-radius:8px;padding:5px 12px;font:700 13px Archivo,sans-serif;text-decoration:none}#cupons .none{color:#c3c0d6;font-size:15px}`;
+const st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
+const sec=document.createElement("section");sec.id="cupons";
+sec.innerHTML=`<h2><span class="hl">Cupons da semana</span></h2><p class="sub">Os descontos que o Carmona consegue pra galera. Toca no cupom pra copiar e compra pelo link.</p><div id="cuplist"><p class="none">Carregando cupons…</p></div>`;
+const anchor=document.getElementById("ingressos")||document.querySelector("footer");anchor?anchor.parentNode.insertBefore(sec,anchor):document.body.appendChild(sec);
+const cta=document.querySelector(".cta");if(cta){const a=document.createElement("a");a.className="btn ghost";a.href="#cupons";a.textContent="Cupons";cta.appendChild(a)}
+const toast=m=>{const t=document.getElementById("toast");if(!t)return;t.textContent=m;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),1800)};
+sec.addEventListener("click",e=>{const b=e.target.closest("button[data-code]");if(!b)return;const c=b.dataset.code;(navigator.clipboard?navigator.clipboard.writeText(c):Promise.reject()).then(()=>toast("Cupom "+c+" copiado")).catch(()=>{window.prompt("Copie o cupom:",c)})});
+fetch(`https://docs.google.com/spreadsheets/d/${SHEET}/gviz/tq?tqx=out:csv&sheet=Cupons`,{cache:"no-store"})
+.then(r=>r.ok?r.text():Promise.reject())
+.then(t=>{const hoje=new Date();hoje.setHours(0,0,0,0);
+const rows=parse(t).slice(1).map(c=>c.map(x=>(x||"").trim())).filter(c=>c[1]).map(([data,evento,cupom,link,cidade,mostra])=>({data,evento,cupom,link,cidade,mostra,d:dt(data)}))
+.filter(x=>!/^n/i.test(x.mostra||"")).filter(x=>!x.d||x.d>=hoje)
+.sort((a,b)=>(a.d?a.d.getTime():9e15)-(b.d?b.d.getTime():9e15));
+document.getElementById("cuplist").innerHTML=rows.length?rows.map(x=>{const u=x.link&&(/^https?:\/\//i.test(x.link)?x.link:"https://"+x.link);return`<div class="cp"><div class="d">${x.d?String(x.d.getDate()).padStart(2,"0")+"/"+String(x.d.getMonth()+1).padStart(2,"0")+`<small>${DIAS[x.d.getDay()]}</small>`:"—"}</div><div class="i"><h4>${esc(x.evento)}</h4><div class="row">${x.cupom?`<button type="button" class="code" data-code="${esc(x.cupom)}" aria-label="Copiar cupom ${esc(x.cupom)}">${esc(x.cupom)} ⧉</button>`:`<span class="nolink">Desconto já vem no link</span>`}${u?`<a class="buy" href="${esc(u)}" target="_blank" rel="noopener">Comprar</a>`:""}</div></div></div>`}).join(""):`<p class="none">Os cupons desta semana ainda não saíram. O Carmona solta no grupo e no <a href="https://instagram.com/rolesdocarmona" target="_blank" rel="noopener">@rolesdocarmona</a> — volta já já!</p>`})
+.catch(()=>{document.getElementById("cuplist").innerHTML=`<p class="none">Não deu pra carregar os cupons agora.</p>`});
+}
