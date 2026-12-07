@@ -97,3 +97,5 @@ if(rows.length){setData(rows);$("upd").textContent="Lista atualizada direto da p
 }
 
 ;document.body.appendChild(Object.assign(document.createElement("script"),{src:"mural.js?v=1"}));
+
+;document.body.appendChild(Object.assign(document.createElement("script"),{src:"cupons.js?v=1"}));
